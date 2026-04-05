@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: satsim_v2
+Version: 2.0.0
+Summary: High-fidelity spacecraft simulation framework
+Requires-Python: >=3.9
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: scipy>=1.10.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: lxml>=4.9.0
+Requires-Dist: jsonschema>=4.17.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: click>=8.1.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.3.0; extra == "dev"
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary

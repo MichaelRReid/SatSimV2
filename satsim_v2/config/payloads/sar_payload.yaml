@@ -1,0 +1,28 @@
+payload_id: "SAR_01"
+payload_type: "SAR"
+power_W:
+  standby: 10.0
+  warmup: 150.0
+  operational: 300.0
+  safe: 5.0
+warmup_time_s: 120
+cooldown_time_s: 30
+
+radar:
+  frequency_GHz: 9.6
+  bandwidth_MHz: 200.0
+  peak_power_W: 1000.0
+  pulse_width_us: 20.0
+  prf_Hz: 3000
+  antenna_size_m: [3.0, 0.5]
+  polarization: "HH_VV"
+  swath_width_km: 30.0
+  resolution_m: 1.0
+
+data:
+  raw_data_rate_Gbps: 1.2
+  onboard_compression_ratio: 6.0
+  max_collection_time_s: 120
+
+thermal_node: "bus_structure"
+duty_cycle_max_per_orbit: 0.15

@@ -1,0 +1,14 @@
+vehicle:
+  name: "SatSim-V2 Reference Vehicle"
+  id: "SSV2-001"
+  mass_kg: 450.0
+  dry_mass_kg: 420.0
+  moi_kg_m2: [120.0, 130.0, 80.0]
+  drag_coefficient: 2.2
+  cross_section_area_m2: 2.5
+  solar_reflectivity: 0.3
+
+mission:
+  epoch_utc: "2026-01-01T00:00:00Z"
+  design_life_years: 5.0
+  orbit_type: "LEO"

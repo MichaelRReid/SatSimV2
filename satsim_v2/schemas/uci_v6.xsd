@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:satsim:uci:v6"
+           xmlns:uci="urn:satsim:uci:v6"
+           elementFormDefault="qualified">
+
+  <!-- Root element -->
+  <xs:element name="UCIMessage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Header" type="uci:HeaderType"/>
+        <xs:element name="Body" type="uci:BodyType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Header type with required metadata fields -->
+  <xs:complexType name="HeaderType">
+    <xs:sequence>
+      <xs:element name="message_id" type="xs:string"/>
+      <xs:element name="source_app_id" type="xs:string"/>
+      <xs:element name="timestamp_met_s" type="xs:double"/>
+      <xs:element name="message_type" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Body type: flexible container for message-specific payloads -->
+  <xs:complexType name="BodyType">
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,2 @@
+[console_scripts]
+satsim_v2 = cli.console:main

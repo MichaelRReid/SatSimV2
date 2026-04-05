@@ -1,0 +1,4 @@
+cli
+satsim_v2
+scenarios
+tests

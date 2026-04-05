@@ -1,0 +1,46 @@
+heartbeat:
+  timeout_s: 3.0
+  max_missed: 3
+
+vehicle_modes:
+  - NOMINAL
+  - DEGRADED
+  - SAFE_MODE
+  - EMERGENCY
+
+safe_mode:
+  attitude_mode: "SUN_POINT"
+  disable_payloads: true
+  enable_beacon: true
+  shed_non_essential_loads: true
+
+limit_monitor:
+  repeat_suppression_s: 10.0
+  rate_of_change_threshold_K_per_min: 2.0
+
+subsystem_groups:
+  EPS:
+    apps: ["solar_array_mgr", "battery_mgr", "power_distribution", "power_budget"]
+    actions:
+      power_deficit: "load_shed"
+      battery_critical: "safe_mode"
+  GNC:
+    apps: ["attitude_determination", "attitude_control", "orbit_determination", "guidance"]
+    actions:
+      sensor_failure: "switch_to_backup"
+      pointing_divergence: "safe_hold"
+  COMMS:
+    apps: ["transceiver", "link_protocol", "contact_scheduler"]
+    actions:
+      link_failure: "switch_link"
+      no_contact: "beacon_mode"
+  THERMAL:
+    apps: ["thermal_model", "heater_control", "temperature_monitor"]
+    actions:
+      over_temperature: "reduce_power"
+      under_temperature: "enable_heaters"
+  PAYLOAD:
+    apps: ["eoir_primary", "eoir_secondary", "sar", "atr_processor"]
+    actions:
+      payload_fault: "standby_and_switch"
+      thermal_violation: "abort_collection"

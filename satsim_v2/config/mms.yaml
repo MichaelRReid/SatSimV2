@@ -1,0 +1,22 @@
+monitor_control:
+  telemetry_poll_interval_s: 1.0
+  state_model_update_rate_s: 5.0
+
+activity_planner:
+  planning_horizon_hours: 24
+  max_activities_per_orbit: 10
+  default_priority: "ROUTINE"
+
+resource_model:
+  power_margin_pct: 10.0
+  storage_margin_pct: 15.0
+  propellant_reserve_pct: 5.0
+
+flight_dynamics:
+  od_update_interval_s: 60.0
+  maneuver_planning_lead_time_s: 3600.0
+
+ground_station:
+  command_timeout_s: 30.0
+  max_uplink_queue_depth: 100
+  max_downlink_queue_depth: 500

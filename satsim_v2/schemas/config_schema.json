@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:satsim:config:v1",
+  "title": "SatSim V2 Configuration Schema",
+  "description": "Validates top-level SatSim configuration files.",
+  "type": "object",
+  "properties": {
+    "vehicle": {
+      "type": "object",
+      "description": "Vehicle-level configuration parameters.",
+      "properties": {
+        "name": { "type": "string" },
+        "mass_kg": { "type": "number", "minimum": 0 },
+        "moments_of_inertia_kg_m2": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "orbit": {
+      "type": "object",
+      "description": "Orbit configuration."
+    },
+    "subsystems": {
+      "type": "object",
+      "description": "Subsystem-specific configuration blocks.",
+      "additionalProperties": { "type": "object" }
+    },
+    "payloads": {
+      "type": "array",
+      "description": "List of payload configurations.",
+      "items": { "type": "object" }
+    },
+    "sim": {
+      "type": "object",
+      "description": "Simulation runtime settings.",
+      "properties": {
+        "start_epoch_utc": { "type": "string" },
+        "duration_s": { "type": "number", "minimum": 0 },
+        "time_step_s": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  },
+  "additionalProperties": true
+}

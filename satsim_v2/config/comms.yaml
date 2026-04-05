@@ -1,0 +1,30 @@
+links:
+  - id: "sband_downlink"
+    band: "S"
+    frequency_GHz: 2.2
+    eirp_dBW: 12.0
+    data_rate_bps: 1.0e6
+    duty_cycle_max: 1.0
+  - id: "xband_downlink"
+    band: "X"
+    frequency_GHz: 8.1
+    eirp_dBW: 24.0
+    data_rate_bps: 150.0e6
+    duty_cycle_max: 1.0
+  - id: "sband_uplink"
+    band: "S"
+    frequency_GHz: 2.05
+    g_over_t_dB_K: -5.0
+    max_uplink_rate_bps: 64.0e3
+
+ground_stations:
+  - id: "GS_DENVER"
+    lat_deg: 39.74
+    lon_deg: -104.98
+    alt_m: 1609.0
+    min_elevation_deg: 5.0
+  - id: "GS_FAIRBANKS"
+    lat_deg: 64.84
+    lon_deg: -147.72
+    alt_m: 136.0
+    min_elevation_deg: 5.0

@@ -1,0 +1,24 @@
+propulsion_type: "monoprop_chemical"
+
+thrusters:
+  - id: "thruster_A"
+    type: "monoprop"
+    thrust_N: 1.0
+    isp_s: 220.0
+    min_pulse_ms: 20
+    max_duty_cycle: 0.8
+    axis_body_frame: [1.0, 0.0, 0.0]
+  - id: "thruster_B"
+    type: "monoprop"
+    thrust_N: 1.0
+    isp_s: 220.0
+    min_pulse_ms: 20
+    max_duty_cycle: 0.8
+    axis_body_frame: [-1.0, 0.0, 0.0]
+
+propellant:
+  propellant_mass_kg: 30.0
+  pressurant_mass_kg: 0.5
+  tank_volume_m3: 0.035
+  initial_pressure_Pa: 2.1e6
+  min_operating_pressure_Pa: 0.3e6

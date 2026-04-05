@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs wc:*)",
+      "Bash(ls -la /c/Users/Micha/CoWork/SatSim_V2/satsim_v2/satsim_v2/*/)",
+      "Bash(find satsim_v2/satsim_v2/fsw/eps satsim_v2/satsim_v2/fsw/thermal satsim_v2/satsim_v2/fsw/comms satsim_v2/satsim_v2/fsw/propulsion satsim_v2/satsim_v2/fsw/fdir satsim_v2/satsim_v2/fsw/autonomy satsim_v2/satsim_v2/fsw/mechanisms satsim_v2/satsim_v2/fsw/maintenance -name *.py)",
+      "Bash(find satsim_v2/satsim_v2/payload satsim_v2/satsim_v2/mms -name *.py)",
+      "Bash(pip install:*)",
+      "Bash(python -c \"import satsim_v2; print\\(satsim_v2.__version__\\)\")",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pytest tests/test_uci_validation.py::test_round_trip_command -v --tb=long)",
+      "Bash(python -m satsim_v2 status)",
+      "Bash(python -m satsim_v2 orbit --json)",
+      "Bash(python -m satsim_v2 task --lat 39.74 --lon -104.98 --mode VISIBLE --res 3.0)",
+      "Bash(python -m satsim_v2 scenario --run nominal_ops)",
+      "Bash(grep -E \"\\\\.\\(xsd|json\\)$\")"
+    ]
+  }
+}

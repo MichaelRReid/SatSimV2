@@ -1,0 +1,32 @@
+solar_arrays:
+  num_wings: 2
+  panels_per_wing: 3
+  panel_area_m2: 1.2
+  cell_efficiency: 0.295
+  packing_factor: 0.85
+  degradation_rate_per_year: 0.015
+  temperature_coefficient: -0.0035
+  normal_vector_body_frame: [0.0, 1.0, 0.0]
+
+battery:
+  num_strings: 2
+  cells_per_string: 8
+  cell_capacity_Ah: 50.0
+  cell_nominal_voltage_V: 3.7
+  cell_internal_resistance_ohm: 0.005
+  max_dod: 0.30
+  charge_efficiency: 0.97
+  discharge_efficiency: 0.98
+  temperature_capacity_coeff: -0.005
+  eol_capacity_factor: 0.80
+
+power_distribution:
+  bus_voltage_V: 28.0
+  regulated: true
+  load_shed_priority_table:
+    - {name: "payload_sar", priority: 5, power_W: 300.0}
+    - {name: "payload_eoir_secondary", priority: 4, power_W: 60.0}
+    - {name: "payload_eoir_primary", priority: 3, power_W: 80.0}
+    - {name: "comms_xband", priority: 2, power_W: 40.0}
+    - {name: "gnc_nominal", priority: 1, power_W: 25.0}
+    - {name: "cdh_nominal", priority: 0, power_W: 20.0}

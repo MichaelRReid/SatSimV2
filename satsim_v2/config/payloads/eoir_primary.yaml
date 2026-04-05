@@ -1,0 +1,28 @@
+payload_id: "EOIR_PRIMARY_01"
+payload_type: "EOIR"
+power_W:
+  standby: 5.0
+  warmup: 40.0
+  operational: 80.0
+  safe: 2.0
+warmup_time_s: 300
+cooldown_time_s: 60
+
+focal_plane:
+  array_pixels: [4096, 4096]
+  pixel_pitch_um: 5.0
+  focal_length_mm: 800.0
+  modes:
+    - {id: "VISIBLE", wavelength_nm: [450, 900], gsd_m_at_550km: 2.8}
+    - {id: "INFRARED_LONG_WAVE", wavelength_nm: [8000, 12000], gsd_m_at_550km: 5.6}
+    - {id: "INFRARED_SHORT_WAVE", wavelength_nm: [1000, 2500], gsd_m_at_550km: 5.6}
+
+data:
+  raw_bits_per_pixel: 12
+  compression_ratio: 4.0
+  max_collection_rate_Mbps: 600.0
+
+thermal_node: "eoir_focal_plane"
+min_operational_temp_K: 215.0
+max_operational_temp_K: 230.0
+niirs_baseline: 4.5

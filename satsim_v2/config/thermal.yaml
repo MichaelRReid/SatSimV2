@@ -1,0 +1,48 @@
+nodes:
+  - id: "bus_structure"
+    mass_kg: 80.0
+    specific_heat_J_kgK: 900.0
+    initial_temp_K: 293.0
+    emissivity: 0.85
+    absorptivity: 0.92
+    area_m2: 4.0
+  - id: "battery_pack"
+    mass_kg: 12.0
+    specific_heat_J_kgK: 1000.0
+    initial_temp_K: 288.0
+    emissivity: 0.9
+    absorptivity: 0.9
+    area_m2: 0.4
+  - id: "eoir_focal_plane"
+    mass_kg: 2.5
+    specific_heat_J_kgK: 500.0
+    initial_temp_K: 220.0
+    emissivity: 0.05
+    absorptivity: 0.05
+    area_m2: 0.05
+
+heaters:
+  - id: "battery_survival"
+    node: "battery_pack"
+    power_W: 5.0
+    setpoint_K: 283.0
+    deadband_K: 2.0
+    mode: "survival"
+  - id: "eoir_focal_plane_operational"
+    node: "eoir_focal_plane"
+    power_W: 15.0
+    setpoint_K: 218.0
+    deadband_K: 1.0
+    mode: "operational"
+
+limits:
+  battery_pack:
+    yellow_low_K: 278.0
+    red_low_K: 273.0
+    yellow_high_K: 318.0
+    red_high_K: 323.0
+  eoir_focal_plane:
+    yellow_low_K: 215.0
+    red_low_K: 210.0
+    yellow_high_K: 230.0
+    red_high_K: 235.0

@@ -1,0 +1,30 @@
+attitude_determination:
+  primary_sensor: "star_tracker"
+  safe_hold_sensor: "sun_sensor_magnetometer"
+  ekf_enabled: true
+  gyro_noise_rad_s: 1.0e-5
+  star_tracker_accuracy_arcsec: 3.0
+
+attitude_control:
+  law: "PID"
+  kp: [0.8, 0.8, 0.6]
+  ki: [0.02, 0.02, 0.015]
+  kd: [5.0, 5.0, 3.5]
+  max_torque_Nm: [0.05, 0.05, 0.03]
+  pointing_deadband_deg: 0.05
+
+reaction_wheels:
+  num_wheels: 4
+  wheel_inertia_kg_m2: 0.004
+  max_speed_rpm: 6000
+  max_torque_Nm: 0.12
+  momentum_capacity_Nms: 2.5
+
+modes:
+  - NADIR_POINT
+  - SUN_POINT
+  - INERTIAL_HOLD
+  - TARGET_TRACK
+  - SLEW
+  - SAFE_HOLD
+  - DETUMBLE
