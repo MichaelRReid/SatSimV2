@@ -69,7 +69,7 @@ def find_config_dir():
     return candidates[0]
 
 
-def create_simulation():
+def create_simulation(orbit_override=None):
     """Create and initialize a full simulation with all FSW apps."""
     config_dir = find_config_dir()
 
@@ -77,6 +77,18 @@ def create_simulation():
     SoftwareBus.reset_singleton()
 
     engine = SimulationEngine(config_dir)
+
+    # --- Handle Active Orbit Override and Format ---
+    if hasattr(engine, 'config') and 'orbit' in engine.config:
+        orb_cfg = engine.config['orbit']
+        if 'orbits' in orb_cfg:
+            active = orbit_override if orbit_override else orb_cfg.get('active_orbit', 'default_leo')
+            if active in orb_cfg['orbits']:
+                orb_cfg['orbit'] = orb_cfg['orbits'][active]
+                orb_cfg['active_orbit'] = active
+            else:
+                console.print(f"[yellow]Warning: Orbit '{active}' not found in configuration.[/yellow]")
+
     engine.initialize()
 
     # Create all apps
@@ -150,10 +162,11 @@ class SatSimConsole(cmd.Cmd):
     intro = "SatSim_V2 Interactive Console. Type 'help' for commands."
     prompt = "satsim> "
 
-    def __init__(self):
+    def __init__(self, orbit_override=None):
         super().__init__()
         console.print("[bold cyan]Initializing SatSim_V2...[/bold cyan]")
-        self.engine, self.apps, self.gs = create_simulation()
+        self.orbit_override = orbit_override
+        self.engine, self.apps, self.gs = create_simulation(orbit_override)
         # Run a few ticks to stabilize
         for _ in range(3):
             self.engine.tick()
@@ -438,7 +451,7 @@ class SatSimConsole(cmd.Cmd):
             console.print(f"[green]Advanced to MET {self.engine.clock.met_s:.1f}s[/green]")
         elif parts[0] == 'reset':
             SoftwareBus.reset_singleton()
-            self.engine, self.apps, self.gs = create_simulation()
+            self.engine, self.apps, self.gs = create_simulation(self.orbit_override)
             console.print("[green]Simulation reset.[/green]")
 
     def do_scenario(self, arg):
@@ -454,7 +467,7 @@ class SatSimConsole(cmd.Cmd):
             try:
                 # Reset for clean scenario
                 SoftwareBus.reset_singleton()
-                self.engine, self.apps, self.gs = create_simulation()
+                self.engine, self.apps, self.gs = create_simulation(self.orbit_override)
                 mod = __import__(f'scenarios.{name}', fromlist=['run'])
                 result = mod.run(self.engine, self.gs)
                 status = result.get('status', 'UNKNOWN')
@@ -558,17 +571,26 @@ def main():
     import sys
     args = sys.argv[1:]
 
+    # Intercept and remove the --orbit argument if present
+    orbit_override = None
+    if '--orbit' in args:
+        idx = args.index('--orbit')
+        if idx + 1 < len(args):
+            orbit_override = args[idx + 1]
+            args.pop(idx + 1)
+            args.pop(idx)
+
     if not args:
         # Interactive mode
         try:
-            sim_console = SatSimConsole()
+            sim_console = SatSimConsole(orbit_override=orbit_override)
             sim_console.cmdloop()
         except KeyboardInterrupt:
             console.print("\n[yellow]Interrupted.[/yellow]")
     else:
         # Non-interactive mode
         SoftwareBus.reset_singleton()
-        engine, apps, gs = create_simulation()
+        engine, apps, gs = create_simulation(orbit_override)
         for _ in range(3):
             engine.tick()
 
